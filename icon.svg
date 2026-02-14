@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a855f7"/>
+      <stop offset="100%" style="stop-color:#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="100" fill="url(#bg)"/>
+  <g transform="translate(106, 80)">
+    <path fill="white" d="M150,0 C232.843,0 300,67.157 300,150 L300,280 C300,290 292,300 280,300 C268,300 260,290 260,280 L260,260 C260,250 252,240 240,240 C228,240 220,250 220,260 L220,300 C220,310 212,320 200,320 C188,320 180,310 180,300 L180,260 C180,250 172,240 160,240 C148,240 140,250 140,260 L140,300 C140,310 132,320 120,320 C108,320 100,310 100,300 L100,260 C100,250 92,240 80,240 C68,240 60,250 60,260 L60,280 C60,290 52,300 40,300 C28,300 20,292 20,280 L20,150 C20,67.157 87.157,0 150,0 Z"/>
+    <ellipse cx="100" cy="140" rx="25" ry="30" fill="#1e1b4b"/>
+    <ellipse cx="200" cy="140" rx="25" ry="30" fill="#1e1b4b"/>
+    <ellipse cx="108" cy="135" rx="8" ry="10" fill="white"/>
+    <ellipse cx="208" cy="135" rx="8" ry="10" fill="white"/>
+  </g>
+</svg>

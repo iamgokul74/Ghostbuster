@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description"
+        content="Ghost Subscription Hunter - Never forget to cancel a free trial again. Upload a screenshot and we'll remind you before you get charged.">
+    <meta name="theme-color" content="#a855f7">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Ghost Hunter">
+    <title>Ghost Hunter 👻 | Never Forget to Cancel</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192x192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="background-effects">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="ghost-icon">👻</span>
+            <span class="brand-text">Ghost<span class="highlight">Hunter</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="#how-it-works">How it Works</a>
+            <a href="#features">Features</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <div class="badge">
+                    <span class="pulse"></span>
+                    Free Trial Tracker
+                </div>
+                <h1>
+                    Stop Paying for<br>
+                    <span class="gradient-text">Ghost Subscriptions</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Upload a screenshot of any "Start Free Trial" page. We'll extract the details
+                    and remind you to cancel before you get charged.
+                    <strong>It's that simple.</strong>
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-value">$240</span>
+                        <span class="stat-label">Avg. yearly savings</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-value">30s</span>
+                        <span class="stat-label">Time to set reminder</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-value">100%</span>
+                        <span class="stat-label">Free to use</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="upload-section" id="upload-section">
+                <div class="upload-card">
+                    <div class="upload-zone" id="upload-zone">
+                        <div class="upload-content">
+                            <div class="upload-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                    <polyline points="17 8 12 3 7 8" />
+                                    <line x1="12" y1="3" x2="12" y2="15" />
+                                </svg>
+                            </div>
+                            <h3>Drop your screenshot here</h3>
+                            <p>or click to browse</p>
+                            <span class="supported-formats">Supports PNG, JPG, WEBP</span>
+                        </div>
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                    </div>
+
+                    <div class="preview-zone hidden" id="preview-zone">
+                        <img id="preview-image" src="" alt="Screenshot preview">
+                        <button class="remove-btn" id="remove-btn" title="Remove image">×</button>
+                    </div>
+
+                    <div class="processing-zone hidden" id="processing-zone">
+                        <div class="loader">
+                            <div class="ghost-loader">👻</div>
+                        </div>
+                        <p class="processing-text">Hunting for subscription details...</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-section hidden" id="results-section">
+            <div class="results-card">
+                <div class="results-header">
+                    <div class="success-icon">✓</div>
+                    <h2>Subscription Detected!</h2>
+                    <p>We found the following details in your screenshot</p>
+                </div>
+
+                <div class="extracted-data">
+                    <div class="data-field">
+                        <label for="service-name">Service Name</label>
+                        <input type="text" id="service-name" placeholder="e.g., Netflix, Spotify">
+                    </div>
+                    <div class="data-field">
+                        <label for="trial-duration">Trial Duration</label>
+                        <input type="text" id="trial-duration" placeholder="e.g., 7 days, 30 days">
+                    </div>
+                    <div class="data-field">
+                        <label for="reminder-date">Remind Me On</label>
+                        <input type="date" id="reminder-date">
+                    </div>
+                    <div class="data-field">
+                        <label for="reminder-time">Reminder Time</label>
+                        <input type="time" id="reminder-time" value="09:00">
+                    </div>
+                </div>
+
+                <!-- OCR Analysis Section -->
+                <div class="ocr-analysis">
+                    <div class="analysis-header">
+                        <h3>🔍 OCR Analysis</h3>
+                        <span id="ocr-confidence" class="confidence-badge high">100%</span>
+                    </div>
+                    <div class="detected-keywords-container">
+                        <label>Detected Keywords:</label>
+                        <div id="detected-keywords" class="keywords-list">
+                            <span class="keyword-tag">free trial</span>
+                        </div>
+                    </div>
+                    <details class="raw-text-details">
+                        <summary>View Extracted Text</summary>
+                        <div id="ocr-raw-text" class="raw-text-preview">
+                            No text extracted yet...
+                        </div>
+                    </details>
+                </div>
+
+                <div class="calendar-options">
+                    <h3>Add to Calendar</h3>
+                    <div class="calendar-buttons">
+                        <button class="calendar-btn google" id="btn-google">
+                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                <path fill="#4285F4"
+                                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                                <path fill="#34A853"
+                                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                                <path fill="#FBBC05"
+                                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                                <path fill="#EA4335"
+                                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                            </svg>
+                            Google Calendar
+                        </button>
+                        <button class="calendar-btn apple" id="btn-apple">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                <path
+                                    d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+                            </svg>
+                            Apple Calendar
+                        </button>
+
+                    </div>
+                </div>
+
+                <button class="reset-btn" id="reset-btn">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2.5 2v6h6M21.5 22v-6h-6" />
+                        <path d="M22 11.5A10 10 0 0 0 3.2 7.2M2 12.5a10 10 0 0 0 18.8 4.2" />
+                    </svg>
+                    Track Another Subscription
+                </button>
+            </div>
+        </section>
+
+        <section class="how-it-works" id="how-it-works">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">📸</div>
+                    <h3>Screenshot</h3>
+                    <p>Take a screenshot when you see "Start Your Free Trial"</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">🔍</div>
+                    <h3>We Analyze</h3>
+                    <p>Our OCR extracts the service name and trial period</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">📅</div>
+                    <h3>Add Reminder</h3>
+                    <p>One click adds a "Cancel This!" event to your calendar</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">💰</div>
+                    <h3>Save Money</h3>
+                    <p>Get reminded before you get charged. Cancel in time!</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+            <h2>Why Ghost Hunter?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>100% Private</h3>
+                    <p>All processing happens in your browser. Your screenshots never leave your device.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant OCR</h3>
+                    <p>Powered by Tesseract.js for fast and accurate text extraction.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Works Everywhere</h3>
+                    <p>Compatible with Google Calendar and Apple Calendar.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Smart Detection</h3>
+                    <p>Automatically identifies trial periods like "7 days", "30 days", "1 month".</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💸</div>
+                    <h3>Free Forever</h3>
+                    <p>No sign-up required. No premium plans. Just free subscription protection.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Proactive</h3>
+                    <p>Catch subscriptions at sign-up, not when they hit your bank statement.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="ghost-icon">👻</span>
+                <span>Ghost Subscription Hunter</span>
+            </div>
+            <p>Stop ghost subscriptions before they haunt your wallet.</p>
+            <p class="copyright">© 2026 Ghost Hunter. Made to save you money.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="app.js?v=ocrupdate2"></script>
+    <script>
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed:', err));
+            });
+        }
+    </script>
+</body>
+
+</html>
